@@ -15,7 +15,6 @@ public class GameEngine {
 
     private final GameModel model;
     private final BreakoutCanvas canvas;
-    private final Timer timer;
 
     private GameState state = GameState.READY;
 
@@ -36,7 +35,7 @@ public class GameEngine {
 
         setupKeyBindings();
 
-        timer = new Timer(1000 / 60, e -> update());
+        Timer timer = new Timer(1000 / 60, e -> update());
         timer.start();
     }
 
