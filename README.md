@@ -23,6 +23,11 @@ The player controls a paddle to bounce the ball and destroy all bricks. Each des
 - Restart functionality
 - Three initial lives
 - Game window size of 800 × 600 pixels
+- Multi-hit bricks: each brick requires two hits to be destroyed.
+- Damaged bricks have a different visual appearance.
+- High score storage can be switched at runtime using the S key.
+- Supports both in-memory and file-based high score storage.
+- File-based high scores persist between application runs.
 
 ## Controls
 
@@ -32,7 +37,9 @@ The player controls a paddle to bounce the ball and destroy all bricks. Each des
 | Right Arrow | Move paddle right |
 | Space | Launch the ball |
 | P | Pause / Resume |
-| R | Restart the game |
+| R | Restart the game
+|S  |  Change high score storage method|
+
 
 ## Project Architecture
 
