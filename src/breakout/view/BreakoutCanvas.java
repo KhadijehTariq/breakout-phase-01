@@ -43,11 +43,11 @@ public class BreakoutCanvas extends JPanel {
 
     private void drawBricks(Graphics g) {
         Color[] colors = {
-                new Color(255, 40, 120),  // Neon Pink
-                new Color(180, 50, 255),  // Neon Purple
-                new Color(40, 150, 255),  // Neon Blue
-                new Color(0, 255, 200),   // Neon Cyan
-                new Color(180, 255, 40)   // Neon Green
+                new Color(255, 40, 120),
+                new Color(180, 50, 255),
+                new Color(40, 150, 255),
+                new Color(0, 255, 200),
+                new Color(180, 255, 40)
         };
 
         int rowHeight = GameConstants.BRICK_HEIGHT
@@ -57,7 +57,11 @@ public class BreakoutCanvas extends JPanel {
             int row = (brick.getY() - GameConstants.BRICK_START_Y)
                     / rowHeight;
 
-            g.setColor(colors[row % colors.length]);
+            if (brick.isDamaged()) {
+                g.setColor(Color.GRAY);
+            } else {
+                g.setColor(colors[row % colors.length]);
+            }
 
             g.fillRect(
                     brick.getX(),

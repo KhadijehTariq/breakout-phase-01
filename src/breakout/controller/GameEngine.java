@@ -7,6 +7,8 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 
+import breakout.storage.FileScoreStorage;
+
 import breakout.storage.HighScoreStorage;
 import breakout.storage.InMemoryScoreStorage;
 
@@ -20,7 +22,7 @@ public class GameEngine {
     private boolean leftPressed = false;
     private boolean rightPressed = false;
 
-    private final HighScoreStorage scoreStorage;
+    private HighScoreStorage scoreStorage;
     private int highScore;
 
     public GameEngine(GameModel model, BreakoutCanvas canvas) {
@@ -36,6 +38,8 @@ public class GameEngine {
 
         Timer timer = new Timer(1000 / 60, e -> update());
         timer.start();
+
+        bindKey("pressed S", "storage", this::switchStorage);
     }
 
     private void setupKeyBindings() {
@@ -178,11 +182,24 @@ public class GameEngine {
 
                 if (overlapX < overlapY) {
                     ball.reverseX();
+
+                    if (ball.getX() < brick.getX()) {
+                        ball.setPosition(brick.getX() - GameConstants.BALL_SIZE, ball.getY());
+                    } else {
+                        ball.setPosition(brickRight, ball.getY());
+                    }
+
                 } else {
                     ball.reverseY();
+
+                    if (ball.getY() < brick.getY()) {
+                        ball.setPosition(ball.getX(), brick.getY() - GameConstants.BALL_SIZE);
+                    } else {
+                        ball.setPosition(ball.getX(), brickBottom);
+                    }
                 }
 
-                model.removeBrick(brick);
+                model.hitBrick(brick);
 
                 if (model.getScore() > highScore) {
                     highScore = model.getScore();
@@ -193,6 +210,41 @@ public class GameEngine {
                 break;
             }
         }
+    }
+
+    private void switchStorage() {
+
+        Object[] options = {"In Memory", "File"};
+
+        int choice = JOptionPane.showOptionDialog(
+                canvas,
+                "Choose high score storage method:",
+                "Storage Settings",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+
+        if (choice == 0) {
+            scoreStorage = new InMemoryScoreStorage();
+
+        } else if (choice == 1) {
+            scoreStorage = new FileScoreStorage();
+
+        } else {
+            return;
+        }
+
+        int savedScore = scoreStorage.loadHighScore();
+
+        highScore = Math.max(highScore, savedScore);
+
+        scoreStorage.saveHighScore(highScore);
+
+        canvas.setHighScore(highScore);
+        canvas.repaint();
     }
 
     private void update() {

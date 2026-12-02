@@ -57,9 +57,11 @@ public class GameModel {
         return lives;
     }
 
-    public void removeBrick(Brick brick) {
-        if (bricks.remove(brick)) {
-            score += GameConstants.BRICK_SCORE;
+    public void hitBrick(Brick brick) {
+        if (brick.hit()) {
+            if (bricks.remove(brick)) {
+                score += GameConstants.BRICK_SCORE;
+            }
         }
     }
 
