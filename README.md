@@ -21,6 +21,8 @@ The player controls a paddle to bounce the ball and destroy all bricks. Each des
 - High score tracking during the current application session
 - Neon arcade visual theme
 - Restart functionality
+- Three initial lives
+- Game window size of 800 × 600 pixels
 
 ## Controls
 

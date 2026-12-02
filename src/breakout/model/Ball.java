@@ -9,7 +9,8 @@ public class Ball {
     private double vy;
 
     public Ball(Paddle paddle) {
-        x = paddle.getX() + 42;
+        x = paddle.getX()
+                + (GameConstants.PADDLE_WIDTH - GameConstants.BALL_SIZE) / 2.0;
         y = GameConstants.PADDLE_Y - GameConstants.BALL_SIZE;
 
         vx = 0;

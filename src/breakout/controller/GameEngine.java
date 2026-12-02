@@ -5,7 +5,6 @@ import breakout.view.BreakoutCanvas;
 
 import javax.swing.*;
 import java.awt.event.*;
-
 import java.util.ArrayList;
 
 import breakout.storage.HighScoreStorage;
@@ -196,7 +195,6 @@ public class GameEngine {
         }
     }
 
-
     private void update() {
 
         if (state == GameState.READY ||
@@ -214,7 +212,8 @@ public class GameEngine {
         if (state == GameState.READY) {
 
             model.getBall().setPosition(
-                    model.getPaddle().getX() + 42,
+                    model.getPaddle().getX()
+                            + (GameConstants.PADDLE_WIDTH - GameConstants.BALL_SIZE) / 2.0,
                     GameConstants.PADDLE_Y - GameConstants.BALL_SIZE
             );
         }
@@ -231,7 +230,7 @@ public class GameEngine {
 
             if (state == GameState.RUNNING &&
                     model.getBall().getY() + GameConstants.BALL_SIZE
-                            >= GameConstants.HEIGHT) {
+                            > GameConstants.HEIGHT) {
 
                 handleBallLost();
             }
@@ -239,6 +238,7 @@ public class GameEngine {
 
         canvas.repaint();
     }
+
     private void handleBallLost() {
 
         model.loseLife();
@@ -253,7 +253,8 @@ public class GameEngine {
             model.getBall().stop();
 
             model.getBall().setPosition(
-                    model.getPaddle().getX() + 42,
+                    model.getPaddle().getX()
+                            + (GameConstants.PADDLE_WIDTH - GameConstants.BALL_SIZE) / 2.0,
                     GameConstants.PADDLE_Y - GameConstants.BALL_SIZE
             );
 
@@ -261,6 +262,7 @@ public class GameEngine {
             canvas.setMessage("Life lost! Press SPACE");
         }
     }
+
     private void checkVictory() {
 
         if (model.isGameWon()) {

@@ -90,12 +90,15 @@ public class BreakoutCanvas extends JPanel {
         );
     }
 
+
     private void drawStatus(Graphics g) {
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 16));
 
         g.drawString("Score: " + model.getScore(), 20, 25);
         g.drawString("Lives: " + model.getLives(), 680, 25);
+        g.drawString("High Score: " + highScore, 330, 25);
+
         g.setFont(new Font("Arial", Font.BOLD, 28));
 
         FontMetrics metrics = g.getFontMetrics();
@@ -105,7 +108,5 @@ public class BreakoutCanvas extends JPanel {
         int messageY = GameConstants.HEIGHT / 2;
 
         g.drawString(message, messageX, messageY);
-
-        g.drawString("High Score: " + highScore, 330, 25);
     }
 }
